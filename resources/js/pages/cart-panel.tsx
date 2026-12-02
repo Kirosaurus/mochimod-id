@@ -21,6 +21,10 @@ export default function CartPanel({
     onSetQuantity,
     onClear,
 }: props) {
+    const hasInvalidStock = items.some(
+        (item) => item.product.stock <= 0 || item.quantity > item.product.stock,
+    );
+
     return (
         <div className="flex flex-col h-full w-full">
             <div className="flex items-center justify-between border-b border-gray-400 pb-3">
@@ -208,7 +212,7 @@ export default function CartPanel({
                                         disabled={
                                             item.quantity <= 1
                                         }
-                                        className="hover:scale-110 hover:bg-gray-200 p-1 rounded-[8px] ease-in-out duration-200 hover:cursor-pointer active:scale-80 active:bg-gray-400"
+                                        className="hover:scale-110 hover:bg-gray-200 p-1 rounded-[8px] ease-in-out duration-200 hover:cursor-pointer active:scale-80 active:bg-gray-400 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:bg-transparent"
                                     >
                                         <svg
                                             width="16px"
@@ -237,7 +241,7 @@ export default function CartPanel({
                                         disabled={
                                             item.quantity >= item.product.stock
                                         }
-                                        className="hover:scale-110 hover:bg-gray-200 p-1 rounded-[8px] ease-in-out duration-200 hover:cursor-pointer active:scale-80 active:bg-gray-400"
+                                        className="hover:scale-110 hover:bg-gray-200 p-1 rounded-[8px] ease-in-out duration-200 hover:cursor-pointer active:scale-80 active:bg-gray-400 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:bg-transparent"
                                     >
                                         <svg
                                             className="w-4 h-4"
@@ -278,7 +282,7 @@ export default function CartPanel({
                 <button
                     type="button"
                     className="w-full py-2.5 px-4 bg-orange-500 hover:bg-orange-600 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-medium rounded-xl transition-colors"
-                    disabled={items.length === 0}
+                    disabled={items.length === 0 || hasInvalidStock}
                     onClick={onCheckout}
                 >
                     Konfirmasi Pembayaran

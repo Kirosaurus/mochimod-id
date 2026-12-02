@@ -36,14 +36,19 @@ Penjelasan detail setiap fitur dari sudut pandang developer — file mana yang t
 
 **Alur:**
 1. Kasir login → redirect ke `/` → `PosController::show()`
-2. Controller mengirim daftar produk aktif (beserta kategorinya) ke halaman `pos.tsx`
+2. Controller mengirim daftar produk aktif (beserta kategorinya) ke halaman `pos.tsx`, diurutkan agar produk yang tersedia tampil lebih dahulu dan produk stok habis (`stock <= 0`) otomatis berada di urutan paling bawah grid (masing-masing urut abjad)
 3. `pos.tsx` merender `ProductGrid` di kiri dan `CartPanel` di kanan
-4. Kasir klik produk → masuk keranjang (state dikelola hook `useCart`)
-5. Kasir atur jumlah, lalu klik "Proses Pembayaran" → pindah ke halaman `checkout.tsx`
+4. Kasir klik produk yang masih memiliki stok → masuk keranjang (state dikelola hook `useCart`)
+5. Kasir atur jumlah, lalu klik "Konfirmasi Pembayaran" → membuka modal pembayaran `checkout.tsx`
+
+**Aturan stok di POS:**
+- Produk aktif dengan `stock <= 0` tetap ditampilkan di urutan paling bawah `ProductGrid` dalam kondisi nonaktif (`disabled`) dengan label **"Stok Habis"** sehingga kasir langsung mengetahui status stok tanpa bisa memasukkannya ke keranjang.
+- Produk tidak dapat ditambahkan ke keranjang jika `stock <= 0`, dan kuantitas item di keranjang tidak dapat melebihi stok produk yang tersedia (dijaga baik di `useCart` reducer maupun di UI `ProductGrid` dan `CartPanel`).
+- Ketika seluruh stok suatu produk sudah masuk ke keranjang, kartu produk tersebut otomatis dinonaktifkan dengan indikator `Maks.` sampai kuantitas di keranjang dikurangi atau dihapus.
 
 **State management:**
 - Keranjang belanja dikelola dengan React state lokal via custom hook `use-cart.tsx`
-- Tidak ada global state manager (Redux/Zustand) — cukup `useState` + prop drilling ke `CartPanel`
+- Tidak ada global state manager (Redux/Zustand) — cukup `useReducer` + prop drilling ke `ProductGrid` dan `CartPanel`
 
 ---
 

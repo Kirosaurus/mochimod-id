@@ -124,7 +124,11 @@ export default function Pos({ products, categories }: props) {
                                 }
                             </div>
                             <div className="flex-1 min-h-0 overflow-y-auto pr-1">
-                                <ProductGrid products={filtered} onAdd={addItem} />
+                                <ProductGrid
+                                    products={filtered}
+                                    cartItems={items}
+                                    onAdd={addItem}
+                                />
                             </div>
                         </div>
                         <div className="flex min-h-[420px] w-full min-w-0 flex-col rounded-2xl border border-gray-200 bg-white p-3 sm:min-h-[460px] lg:h-full lg:min-h-0 lg:w-[360px] lg:shrink-0 lg:p-4 xl:w-[395px]">
