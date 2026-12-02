@@ -126,20 +126,23 @@ export default function ProductGrid({
                                     </p>
                                 </div>
                             </div>
-                            <div>
-                                <div className="h-[1px] bg-gray-200 mb-[8px]"></div>
-                                <div className="flex flex-row gap-2 sm:gap-[14px] justify-between">
-                                    <div className="flex flex-col text-left">
-                                        <p className="text-small text-slate-500">
-                                            Harga
-                                        </p>
-                                        <p className="text-sm sm:text-normal font-bold text-nowrap text-slate-800">
-                                            Rp{" "}
-                                            {Math.floor(
-                                                Number(product.price),
-                                            ).toLocaleString("id-ID")}
-                                        </p>
-                                    </div>
+                            <div className="flex min-h-[2.75rem] sm:min-h-[4.5rem]">
+                                <p className="font-bold text-sm sm:text-normal text-left line-clamp-2 sm:line-clamp-3">
+                                    {product.name}
+                                </p>
+                            </div>
+                        </div>
+                        <div>
+                            <div className="h-[1px] bg-gray-200 mb-[8px]"></div>
+                            <div className="flex flex-row gap-2 sm:gap-[14px] justify-between">
+                                <div className="flex flex-col text-left">
+                                    <p className="text-small text-slate-500">
+                                        Harga
+                                    </p>
+                                    <p className="text-sm sm:text-normal font-bold text-nowrap text-slate-800">
+                                        Rp{" "}
+                                        {Math.floor(Number(product.price)).toLocaleString("id-ID")}
+                                    </p>
                                 </div>
                             </div>
                         </button>
