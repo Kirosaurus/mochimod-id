@@ -12,15 +12,16 @@ class PosController extends Controller
     public function show(): Response
     {
         $products = Product::with('category')
-                            ->where('is_active', true)
-                            ->orderBy('name')
-                            ->get();
+            ->where('is_active', true)
+            ->orderByRaw('CASE WHEN stock > 0 THEN 0 ELSE 1 END')
+            ->orderBy('name')
+            ->get();
 
         $categories = Category::orderBy('name')->get();
 
         return Inertia::render('pos', [
             'products' => $products,
-            'categories' => $categories
+            'categories' => $categories,
         ]);
     }
 }

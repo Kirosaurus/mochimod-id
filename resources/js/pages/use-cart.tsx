@@ -11,11 +11,19 @@ type cartAction =
         switch (action.type) {
             case "ADD":
                 {
+                    if (action.product.stock <= 0) {
+                        return state;
+                    }
+
                     const existing = state.find(i => i.product.id === action.product.id)
                     if (existing) {
-                        return state.map(i => 
+                        if (existing.quantity >= action.product.stock) {
+                            return state;
+                        }
+
+                        return state.map(i =>
                             i.product.id === action.product.id
-                            ? {...i, quantity: i.quantity + 1}
+                            ? {...i, product: action.product, quantity: i.quantity + 1}
                             : i
                         )
                     }
@@ -30,11 +38,20 @@ type cartAction =
                     if (action.quantity <= 0) {
                         return state.filter(i => i.product.id !== action.productId)
                     }
-                    return state.map(i => 
-                        i.product.id === action.productId
-                        ? {...i, quantity: action.quantity}
-                        : i
-                    )
+                    return state.flatMap(i => {
+                        if (i.product.id !== action.productId) {
+                            return [i];
+                        }
+
+                        if (i.product.stock <= 0) {
+                            return [];
+                        }
+
+                        return [{
+                            ...i,
+                            quantity: Math.min(action.quantity, i.product.stock),
+                        }];
+                    })
                 }
 
             case "CLEAR":
